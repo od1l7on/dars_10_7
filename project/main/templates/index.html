@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Asosiy sahifa{% endblock %}
+
+{% block content %}
+
+<h1>Kurslar</h1>
+
+<a href="{% url 'home' %}">Barchasi</a> |
+{% for course in courses %}
+    <a href="{% url 'by_course' course.id %}">{{ course.name }}</a> |
+{% endfor %}
+
+<hr>
+
+<h2>Talabalar</h2>
+
+{% for student in students %}
+    <p>
+        <a href="{% url 'detail' student.id %}">{{ student.first }} {{ student.last }}</a> —
+        {{ student.course.name }}
+    </p>
+{% empty %}
+    <p>Talabalar yo'q</p>
+{% endfor %}
+
+{% endblock %}

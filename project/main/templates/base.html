@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sayt{% endblock %}</title>
+</head>
+<body>
+
+{% block nav %}
+<nav>
+    <a href="{% url 'home' %}">Asosiy</a> |
+    <a href="{% url 'create_course' %}">Kurs qo'shish</a> |
+    <a href="{% url 'create_student' %}">Talaba qo'shish</a>
+</nav>
+{% endblock %}
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

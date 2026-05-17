@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Kurs qo'shish{% endblock %}
+
+{% block content %}
+
+<h1>Kurs qo'shish</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Saqlash</button>
+</form>
+
+<a href="{% url 'home' %}">Orqaga</a>
+
+{% endblock %}

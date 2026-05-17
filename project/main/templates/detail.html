@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.first }} {{ student.last }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ student.first }} {{ student.last }}</h1>
+
+<p>Ism: {{ student.first }}</p>
+<p>Familiya: {{ student.last }}</p>
+<p>Yoshi: {{ student.age }}</p>
+<p>Kursi: <a href="{% url 'by_course' student.course.id %}">{{ student.course.name }}</a></p>
+<p>Kurs haqida: {{ student.course.info }}</p>
+
+<a href="{% url 'home' %}">Orqaga</a>
+
+{% endblock %}
